@@ -47,12 +47,23 @@ export default function LiveRecorder() {
               video: true,
               audio: true,
             })
-          : await navigator.mediaDevices.getUserMedia({ audio: true });
+          : await navigator.mediaDevices.getUserMedia({
+              audio:
+                source === "speaker"
+                  ? {
+                      echoCancellation: false,
+                      noiseSuppression: false,
+                      autoGainControl: false,
+                    }
+                  : true,
+            });
       const tracks = stream.getAudioTracks();
       if (!tracks.length) {
         stream.getTracks().forEach((t) => t.stop());
         throw new Error(
-          "Tidak ada audio. Saat memilih tab, centang “Bagikan audio tab”.",
+          source === "tab"
+            ? "Tidak ada audio. Saat memilih tab, centang “Bagikan audio tab”."
+            : "Tidak ada audio dari mikrofon. Periksa izin mikrofon dan perangkat input audio.",
         );
       }
 
@@ -238,12 +249,26 @@ export default function LiveRecorder() {
             Mikrofon (kelas offline)
           </button>
           <button
+            className={source === "speaker" ? "on" : ""}
+            onClick={() => setSource("speaker")}
+          >
+            Zoom desktop (speaker + mikrofon)
+          </button>
+          <button
             className={source === "tab" ? "on" : ""}
             onClick={() => setSource("tab")}
           >
             Meeting online (video + audio tab)
           </button>
         </div>
+        {source === "speaker" && (
+          <p className="muted small">
+            Untuk Zoom desktop: keluarkan suara Zoom lewat speaker laptop, bukan
+            headphone, dan naikkan volumenya secukupnya. Mode ini menangkap
+            suara speaker lewat mikrofon (bukan audio sistem langsung), jadi
+            kualitasnya bergantung pada jarak dan kondisi ruangan.
+          </p>
+        )}
         {source === "tab" && (
           <p className="muted small">
             Khusus Chrome/Edge di komputer. Pilih tab Zoom/Meet, lalu centang

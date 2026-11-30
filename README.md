@@ -18,6 +18,7 @@ Stack: Next.js 14, Supabase (database + login Google), Whisper via Groq (gratis)
 ## Catatan
 
 - Rekaman langsung mengirim potongan 30 detik. Unggahan lebih dari 25 MB otomatis dipotong di browser sebelum dikirim satu per satu untuk transkripsi; proses ini perlu memori perangkat dan koneksi internet untuk memuat FFmpeg WebAssembly.
+- Zoom di aplikasi desktop dapat direkam lewat mode **Zoom desktop (speaker + mikrofon)** dengan mengeluarkan audio ke speaker laptop. Ini menangkap suara secara akustik lewat mikrofon, bukan merekam audio sistem langsung; headphone tidak akan tertangkap dan kualitasnya bergantung pada kondisi ruangan. Untuk audio digital langsung, gunakan Zoom di tab Chrome/Edge lalu pilih **Meeting online (video + audio tab)** dan bagikan audionya.
 - Link berbagi bersifat publik bagi siapa pun yang memilikinya, hanya mencakup satu kuliah, dan dapat dicabut pemiliknya dari tab **Bagikan**.
 - Mikrofon hanya jalan di HTTPS atau localhost.
 - Tanya jawab memasukkan seluruh transkrip ke Gemini; RAG (embedding + pgvector) belum dibuat.
